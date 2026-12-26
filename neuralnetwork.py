@@ -34,8 +34,8 @@ class NeuralNetwork:
         self.b = []
 
         for i in range(len(layer_sizes) - 1):
-            in_dim = layer_sizes[i]
-            out_dim = layer_sizes[i + 1]
+            in_dim = layer_sizes[i] # rows equal the number of features (nodes) of previous / dimension of a single entry
+            out_dim = layer_sizes[i + 1] # output/ col no. must equal the number of nodes in next layer
 
             Wi = rng.standard_normal((in_dim, out_dim)) * np.sqrt(2.0 / in_dim)
             bi = np.zeros((1, out_dim))
