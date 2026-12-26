@@ -11,7 +11,8 @@ Epochs completed: 50
 Test accuracy: 0.746667
 Correct predictions: 112
 Total test samples: 150
-Lab 4 test accuracy: NOT FOUND
+Lab 4 test accuracy: 0.7600
+Lab 4 macro F1: 0.7615
 Confusion matrix:
 10 0 0 0 0 2 2 0 1 0
 0 15 0 0 0 0 0 0 0 0

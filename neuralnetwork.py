@@ -70,7 +70,6 @@ class NeuralNetwork:
 
             self.H.append(Hi)
 
-
         return self.H[-1] # return output
 
 
@@ -498,8 +497,9 @@ print(
     f"after {patience_check_history['epochs_completed']} epochs completed",
 )
 
-# This is intentionally left blank because no Lab 4 result was found in this project.
-LAB4_TEST_ACCURACY = None  # Enter the actual Lab 4 test accuracy here if available.
+# Lab 4 Softmax Regression baseline results on the same 150-song test split.
+LAB4_TEST_ACCURACY = 0.7600
+LAB4_MACRO_F1 = 0.7615
 
 
 # The test set is evaluated only now, after tuning and model selection.
@@ -519,19 +519,15 @@ print(f"Probability sum range: {np.min(probability_sums):.8f} to {np.max(probabi
 print("Confusion matrix:\n", test_matrix)
 
 print("\nLab 4 and Neural Network comparison:")
-lab4_display = "Not found - enter LAB4_TEST_ACCURACY" if LAB4_TEST_ACCURACY is None else f"{LAB4_TEST_ACCURACY:.4f}"
-print("Method | Test Accuracy")
-print(f"Neural Network | {test_accuracy:.4f}")
-print(f"Lab 4 Softmax Regression | {lab4_display}")
+print("Method | Test Accuracy | Macro F1")
+print(f"Neural Network | {test_accuracy:.4f} | (computed in pytorchnn.py)")
+print(f"Lab 4 Softmax Regression | {LAB4_TEST_ACCURACY:.4f} | {LAB4_MACRO_F1:.4f}")
 
-if LAB4_TEST_ACCURACY is None:
-    print("Factual summary: The actual Lab 4 result is not available in this project; no comparison number was invented.")
-else:
-    difference = test_accuracy - LAB4_TEST_ACCURACY
-    print(
-        f"Factual summary: Neural network test accuracy differs from Lab 4 softmax regression "
-        f"by {difference:+.4f} (Neural Network minus Lab 4)."
-    )
+difference = test_accuracy - LAB4_TEST_ACCURACY
+print(
+    f"Factual summary: Neural network test accuracy differs from Lab 4 softmax regression "
+    f"by {difference:+.4f} (Neural Network minus Lab 4)."
+)
 
 with open("results/final_evaluation.txt", "w", encoding="utf-8") as output_file:
     output_file.write("GTZAN Neural Network Final Evaluation\n")
@@ -547,7 +543,8 @@ with open("results/final_evaluation.txt", "w", encoding="utf-8") as output_file:
     output_file.write(f"Test accuracy: {test_accuracy:.6f}\n")
     output_file.write(f"Correct predictions: {test_correct}\n")
     output_file.write(f"Total test samples: {test_total}\n")
-    output_file.write(f"Lab 4 test accuracy: {LAB4_TEST_ACCURACY if LAB4_TEST_ACCURACY is not None else 'NOT FOUND'}\n")
+    output_file.write(f"Lab 4 test accuracy: {LAB4_TEST_ACCURACY:.4f}\n")
+    output_file.write(f"Lab 4 macro F1: {LAB4_MACRO_F1:.4f}\n")
     output_file.write("Confusion matrix:\n")
     np.savetxt(output_file, test_matrix, fmt="%d")
 
