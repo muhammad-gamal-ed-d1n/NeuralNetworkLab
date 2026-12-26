@@ -1,0 +1,25 @@
+GTZAN Neural Network Final Evaluation
+Selected hidden layers: 1
+Selected neurons per hidden layer: 32
+Selected learning rate: 0.01
+Selected batch size: 16
+Initialization seed: 42
+Maximum epochs: 50
+Stopping epoch: 50
+Best epoch: 50
+Epochs completed: 50
+Test accuracy: 0.746667
+Correct predictions: 112
+Total test samples: 150
+Lab 4 test accuracy: NOT FOUND
+Confusion matrix:
+10 0 0 0 0 2 2 0 1 0
+0 15 0 0 0 0 0 0 0 0
+2 0 10 0 0 2 0 0 0 1
+0 0 0 8 1 0 2 1 1 2
+1 0 0 0 12 0 0 0 2 0
+1 0 0 0 0 13 0 0 0 1
+1 0 1 2 1 0 9 0 0 1
+0 0 0 0 0 0 0 14 1 0
+0 0 0 1 1 0 0 0 11 2
+0 0 1 2 0 0 0 2 0 10
